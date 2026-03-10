@@ -39,44 +39,7 @@
       font-family: var(--font-mono);
       font-size: 14px;
       line-height: 1.7;
-      cursor: none;
       overflow-x: hidden;
-    }
-
-    /* Custom cursor */
-    .cursor {
-      position: fixed;
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      opacity: 0;
-      transition: opacity 0.3s;
-      left: -100px;
-      top: -100px;
-    }
-
-    .cursor-ring {
-      position: fixed;
-      width: 32px;
-      height: 32px;
-      border: 1px solid rgba(200, 240, 96, 0.4);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      opacity: 0;
-      transition: opacity 0.3s, width 0.2s, height 0.2s;
-      left: -100px;
-      top: -100px;
-    }
-
-    .cursor.visible,
-    .cursor-ring.visible {
-      opacity: 1;
     }
 
     /* Grain overlay */
@@ -153,7 +116,7 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      cursor: none;
+      cursor: pointer;
       border-radius: 3px;
       transition: all 0.2s;
       letter-spacing: 0.05em;
@@ -234,7 +197,7 @@
       letter-spacing: 0.1em;
       border-radius: 3px;
       text-decoration: none;
-      cursor: none;
+      cursor: pointer;
       transition: all 0.2s;
     }
 
@@ -298,24 +261,6 @@
       border-top: 1px solid var(--border);
     }
 
-    .about-photo {
-      width: 100%;
-      aspect-ratio: 1;
-      max-width: 220px;
-      border-radius: 4px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      filter: grayscale(20%);
-      transition: filter 0.3s, border-color 0.3s;
-      display: block;
-      margin-bottom: 24px;
-    }
-
-    .about-photo:hover {
-      filter: grayscale(0%);
-      border-color: var(--accent);
-    }
-
     .section-label {
       font-size: 11px;
       letter-spacing: 0.2em;
@@ -339,6 +284,23 @@
       grid-template-columns: 1fr 1fr;
       gap: 64px;
       align-items: start;
+    }
+
+    .about-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      filter: grayscale(20%);
+      transition: filter 0.3s, border-color 0.3s;
+      display: block;
+      margin-bottom: 28px;
+    }
+
+    .about-photo:hover {
+      filter: grayscale(0%);
+      border-color: var(--accent);
     }
 
     .about-text h2 {
@@ -456,7 +418,6 @@
       transition: background 0.2s;
       text-decoration: none;
       color: inherit;
-      cursor: none;
     }
 
     .project-card:last-child {
@@ -593,16 +554,25 @@
       }
     }
 
-    /* Fade in on scroll */
+    @keyframes revealIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
     .reveal.visible {
-      opacity: 1;
-      transform: none;
+      animation: revealIn 0.7s ease forwards;
     }
 
     /* Responsive */
@@ -641,9 +611,6 @@
 </head>
 
 <body>
-
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
 
   <!-- NAV -->
   <nav id="navbar">
@@ -684,17 +651,11 @@
       <div class="about-text reveal">
         <img src="https://avatars.githubusercontent.com/u/104364457?v=4" alt="Gabriel Rodrigues" class="about-photo" />
         <h2 data-i18n="about-title">Computers since <em>1999.</em><br>Coding since 2022.</h2>
-        <p data-i18n="about-p1">
-          I've been around technology my whole life. What started as curiosity became a skill, and now I'm turning it
-          into a career as a front-end developer.
-        </p>
-        <p data-i18n="about-p2">
-          Currently deepening my knowledge through freeCodeCamp, focused on building real projects that solve real
-          problems.
-        </p>
-        <p data-i18n="about-p3">
-          Outside the screen: music, entrepreneurship, fishing.
-        </p>
+        <p data-i18n="about-p1">I've been around technology my whole life. What started as curiosity became a skill, and
+          now I'm turning it into a career as a front-end developer.</p>
+        <p data-i18n="about-p2">Currently deepening my knowledge through freeCodeCamp, focused on building real projects
+          that solve real problems.</p>
+        <p data-i18n="about-p3">Outside the screen: music, entrepreneurship, fishing.</p>
       </div>
       <div class="about-stats reveal">
         <div class="stat">
@@ -768,8 +729,7 @@
       conversations.</p>
     <div class="contact-links reveal">
       <a href="https://github.com/gaabrielcosta" target="_blank" class="btn btn-primary">GitHub</a>
-      <a href="/cdn-cgi/l/email-protection#f88b9d8d9d95999194b89d95999194d69b9795" class="btn btn-ghost"
-        data-i18n="contact-email">Send email</a>
+      <a href="mailto:gabriel1414@gmail.com" class="btn btn-ghost" data-i18n="contact-email">Send email</a>
     </div>
   </section>
 
@@ -779,31 +739,7 @@
     <span data-i18n="footer-built">Built with HTML, CSS & JS</span>
   </footer>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
   <script>
-    // Cursor
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursorRing');
-    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    let rx = mx, ry = my;
-
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      cursor.style.left = mx + 'px';
-      cursor.style.top = my + 'px';
-      cursor.classList.add('visible');
-      ring.classList.add('visible');
-    });
-
-    function animateRing() {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      ring.style.left = rx + 'px';
-      ring.style.top = ry + 'px';
-      requestAnimationFrame(animateRing);
-    }
-    animateRing();
-
     // Nav scroll
     window.addEventListener('scroll', () => {
       document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
@@ -812,89 +748,65 @@
     // Reveal on scroll
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
-    reveals.forEach(el => observer.observe(el));
-    // Trigger elements already in viewport
-    setTimeout(() => {
-      reveals.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight) el.classList.add('visible');
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
       });
-    }, 100);
+    }, { threshold: 0.05 });
+    reveals.forEach(el => observer.observe(el));
 
     // i18n
     const translations = {
       en: {
-        'nav-about': 'About',
-        'nav-stack': 'Stack',
-        'nav-projects': 'Projects',
-        'nav-contact': 'Contact',
+        'nav-about': 'About', 'nav-stack': 'Stack', 'nav-projects': 'Projects', 'nav-contact': 'Contact',
         'hero-label': 'FRONT-END DEVELOPER · BRAZIL',
         'hero-desc': 'Building clean, functional web interfaces. Turning ideas into real products — one line of code at a time.',
-        'hero-btn-projects': 'View Projects',
-        'hero-btn-contact': 'Get in touch',
-        'hero-scroll': 'SCROLL',
+        'hero-btn-projects': 'View Projects', 'hero-btn-contact': 'Get in touch', 'hero-scroll': 'SCROLL',
         'about-label': '01 · ABOUT',
         'about-title': 'Computers since <em>1999.</em><br>Coding since 2022.',
         'about-p1': "I've been around technology my whole life. What started as curiosity became a skill, and now I'm turning it into a career as a front-end developer.",
         'about-p2': 'Currently deepening my knowledge through freeCodeCamp, focused on building real projects that solve real problems.',
         'about-p3': 'Outside the screen: music, entrepreneurship, fishing.',
-        'stat-1': 'Years with technology',
-        'stat-2': 'Certified training hours',
-        'stat-3': 'Curiosity to learn',
-        'stack-label': '02 · STACK',
-        'projects-label': '03 · PROJECTS',
-        'wip': 'IN PROGRESS',
-        'proj1-name': 'Portfolio',
-        'proj1-desc': 'This very page. A personal portfolio to showcase my work, skills and journey as a developer.',
-        'proj2-name': 'Coming soon',
-        'proj2-desc': 'Next project in the works. Stay tuned.',
-        'contact-label': '04 · CONTACT',
-        'contact-title': "Let's build something<br><em>together.</em>",
+        'stat-1': 'Years with technology', 'stat-2': 'Certified training hours', 'stat-3': 'Curiosity to learn',
+        'stack-label': '02 · STACK', 'projects-label': '03 · PROJECTS', 'wip': 'IN PROGRESS',
+        'proj1-name': 'Portfolio', 'proj1-desc': 'This very page. A personal portfolio to showcase my work, skills and journey as a developer.',
+        'proj2-name': 'Coming soon', 'proj2-desc': 'Next project in the works. Stay tuned.',
+        'contact-label': '04 · CONTACT', 'contact-title': "Let's build something<br><em>together.</em>",
         'contact-desc': 'Open to opportunities, collaborations and good conversations.',
-        'contact-email': 'Send email',
-        'footer-built': 'Built with HTML, CSS & JS',
+        'contact-email': 'Send email', 'footer-built': 'Built with HTML, CSS & JS',
       },
       pt: {
-        'nav-about': 'Sobre',
-        'nav-stack': 'Stack',
-        'nav-projects': 'Projetos',
-        'nav-contact': 'Contato',
+        'nav-about': 'Sobre', 'nav-stack': 'Stack', 'nav-projects': 'Projetos', 'nav-contact': 'Contato',
         'hero-label': 'DESENVOLVEDOR FRONT-END · BRASIL',
         'hero-desc': 'Construindo interfaces web limpas e funcionais. Transformando ideias em produtos reais — uma linha de código por vez.',
-        'hero-btn-projects': 'Ver Projetos',
-        'hero-btn-contact': 'Entrar em contato',
-        'hero-scroll': 'ROLAR',
+        'hero-btn-projects': 'Ver Projetos', 'hero-btn-contact': 'Entrar em contato', 'hero-scroll': 'ROLAR',
         'about-label': '01 · SOBRE',
         'about-title': 'Computadores desde <em>1999.</em><br>Programando desde 2022.',
         'about-p1': 'Cresci cercado de tecnologia. O que começou como curiosidade se tornou habilidade, e agora estou transformando isso em carreira como desenvolvedor front-end.',
         'about-p2': 'Atualmente aprofundando meu conhecimento pelo freeCodeCamp, focado em construir projetos reais que resolvem problemas reais.',
         'about-p3': 'Fora da tela: música, empreendedorismo, pesca.',
-        'stat-1': 'Anos com tecnologia',
-        'stat-2': 'Horas de formação certificada',
-        'stat-3': 'Curiosidade para aprender',
-        'stack-label': '02 · STACK',
-        'projects-label': '03 · PROJETOS',
-        'wip': 'EM ANDAMENTO',
-        'proj1-name': 'Portfólio',
-        'proj1-desc': 'Esta própria página. Um portfólio pessoal para mostrar meu trabalho, habilidades e jornada como desenvolvedor.',
-        'proj2-name': 'Em breve',
-        'proj2-desc': 'Próximo projeto em desenvolvimento. Fique ligado.',
-        'contact-label': '04 · CONTATO',
-        'contact-title': 'Vamos construir algo<br><em>juntos.</em>',
+        'stat-1': 'Anos com tecnologia', 'stat-2': 'Horas de formação certificada', 'stat-3': 'Curiosidade para aprender',
+        'stack-label': '02 · STACK', 'projects-label': '03 · PROJETOS', 'wip': 'EM ANDAMENTO',
+        'proj1-name': 'Portfólio', 'proj1-desc': 'Esta própria página. Um portfólio pessoal para mostrar meu trabalho, habilidades e jornada como desenvolvedor.',
+        'proj2-name': 'Em breve', 'proj2-desc': 'Próximo projeto em desenvolvimento. Fique ligado.',
+        'contact-label': '04 · CONTATO', 'contact-title': 'Vamos construir algo<br><em>juntos.</em>',
         'contact-desc': 'Aberto a oportunidades, colaborações e boas conversas.',
-        'contact-email': 'Enviar email',
-        'footer-built': 'Construído com HTML, CSS & JS',
+        'contact-email': 'Enviar email', 'footer-built': 'Construído com HTML, CSS & JS',
       }
     };
 
-    let currentLang = 'en';
-
     function setLang(lang) {
-      currentLang = lang;
       document.querySelectorAll('.lang-btn').forEach(b => {
         b.classList.toggle('active', b.textContent.toLowerCase() === lang);
       });
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
+        if (translations[lang][key] !== undefined) el.innerHTML = translations[lang][key];
+      });
+    }
+  </script>
+</body>
+
+</html>
